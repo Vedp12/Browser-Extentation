@@ -7,20 +7,51 @@
         <script src="https://cdn.tailwindcss.com"></script>
         <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
         <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+        <style>
+
+        </style>
     </head>
     <body
-        class="bg-cover bg-no-repeat bg-fixed min-h-screen"
-        style="background-image: url(&quot;https://4kwallpapers.com/images/walls/thumbs_3t/5893.jpg&quot;)"
+    class="bg-cover bg-no-repeat bg-fixed min-h-screen" style="background-image: url('{{ wallpaper }}');"
     >
-        <div class="page-wrap">
-            <!-- Top bar -->
-            <header class="pfd-wrap" id="pfdWrap">
-                <span id="currentTime">--:--:--</span>
-                <button type="button" class="pfd-trigger">
+    <div class="page-wrap">
+    <header class="pfd-wrap" id="pfdWrap">
+        <span id="currentTime">--:--:--</span>
+        <button type="button" class="pfd-trigger">
                     <img class="pfd-avatar" src="https://via.placeholder.com/32" alt="Avatar" />
                     <span class="pfd-name">Ved Patel</span>
                 </button>
-            </header>
+    </header>
+    <form class="formsearch" role="search">
+                <svg width="17" height="16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path
+                        d="M7.667 12.667A5.333 5.333 0 107.667 2a5.333 5.333 0 000 10.667zM14.334 14l-2.9-2.9"
+                        stroke="currentColor"
+                        stroke-width="1.333"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+                <input
+                    class="browser_search"
+                    placeholder="Search the Internet..."
+                    name="browser_search"
+                    value=""
+                    type="text"
+                />
+                <div class="select-box" id="selectBox">
+                    <select name="provider">
+                        <option value="DuckDuckGo">DuckDuckGo</option>
+                        <option value="Google">Google</option>
+                        <option value="Perplexity">Perplexity</option>
+                        <div class="dropdown-footer">
+                            <button type="reset" class="btn-secondary">Reset</button>
+                            <button type="submit" class="btn-primary">Confirm</button>
+                        </div>
+                    </select>
+                </div>
+                <button type="submit"></button>
+            </form>
             <div class="main_content_sidebar" id="sidebar">
                 <!-- Sidebar rail -->
                 <aside class="sidebar-rail">
@@ -32,99 +63,98 @@
                         aria-label="Open QR code"
                         aria-controls="qr-modal-container"
                         aria-expanded="false"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="16"
-                            height="16"
-                            fill="currentColor"
-                            viewBox="0 0 16 16"
-                            aria-hidden="true"
                         >
+                        <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        viewBox="0 0 16 16"
+                            aria-hidden="true"
+                            >
                             <path
-                                d="M0 .5A.5.5 0 0 1 .5 0h3a.5.5 0 0 1 0 1H1v2.5a.5.5 0 0 1-1 0zm12 0a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0V1h-2.5a.5.5 0 0 1-.5-.5M.5 12a.5.5 0 0 1 .5.5V15h2.5a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1 0-1H15v-2.5a.5.5 0 0 1 .5-.5M4 4h1v1H4z"
+                            d="M0 .5A.5.5 0 0 1 .5 0h3a.5.5 0 0 1 0 1H1v2.5a.5.5 0 0 1-1 0zm12 0a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0V1h-2.5a.5.5 0 0 1-.5-.5M.5 12a.5.5 0 0 1 .5.5V15h2.5a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5m15 0a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1 0-1H15v-2.5a.5.5 0 0 1 .5-.5M4 4h1v1H4z"
                             />
                             <path d="M7 2H2v5h5zM3 3h3v3H3zm2 8H4v1h1z" />
                             <path d="M7 9H2v5h5zm-4 1h3v3H3zm8-6h1v1h-1z" />
                             <path
-                                d="M9 2h5v5H9zm1 1v3h3V3zM8 8v2h1v1H8v1h2v-2h1v2h1v-1h2v-1h-3V8zm2 2H9V9h1zm4 2h-1v1h-2v1h3zm-4 2v-1H8v1z"
+                            d="M9 2h5v5H9zm1 1v3h3V3zM8 8v2h1v1H8v1h2v-2h1v2h1v-1h2v-1h-3V8zm2 2H9V9h1zm4 2h-1v1h-2v1h3zm-4 2v-1H8v1z"
                             />
                             <path d="M12 9h2V8h-2z" />
                         </svg>
                     </button>
-
                     <button
                         type="button"
                         id="open-modal-notes-btn"
                         title="Open notes"
                         class="sidebar-item"
                         aria-label="Open notes"
-                        aria-controls="modal-container--notes"
+                        aria-controls="modal-co4ntainer--notes"
                         aria-expanded="false"
                     >
-                        <svg
+                    <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="16"
                             height="16"
                             fill="currentColor"
                             viewBox="0 0 16 16"
                             aria-hidden="true"
-                        >
+                            >
                             <path
                                 fill-rule="evenodd"
                                 d="M6 8V1h1v6.117L8.743 6.07a.5.5 0 0 1 .514 0L11 7.117V1h1v7a.5.5 0 0 1-.757.429L9 7.083 6.757 8.43A.5.5 0 0 1 6 8"
                             />
                             <path
-                                d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2"
+                            d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2"
                             />
                             <path
-                                d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z"
+                            d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z"
                             />
                         </svg>
                     </button>
                     <button
-                        type="button"
-                        id="open-maintoolbar-btn"
-                        title="Open bookmarks"
+                    type="button"
+                    id="open-maintoolbar-btn"
+                    title="Open bookmarks"
                         class="sidebar-item"
                         aria-label="Open bookmarks"
                         aria-controls="modal-container"
                         aria-expanded="false"
                     >
-                        <svg
+                    <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="16"
                             height="16"
                             fill="currentColor"
                             viewBox="0 0 16 16"
                             aria-hidden="true"
-                        >
+                            >
                             <path
                                 d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1z"
                             />
                         </svg>
                     </button>
                     <button
-                        type="button"
-                        id="open-settings-btn"
-                        title="Settings"
-                        class="sidebar-item"
-                        aria-label="Settings"
+                    type="button"
+                    id="open-settings-btn"
+                    title="Settings"
+                    class="sidebar-item"
+                    aria-label="Settings"
                     >
                         <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="16"
-                            height="16"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
                             fill="currentColor"
                             viewBox="0 0 16 16"
                             aria-hidden="true"
                         >
-                            <path
-                                d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"
-                            />
-                            <path
-                                d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52z"
-                            />
+                        <path
+                        d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"
+                        />
+                        <path
+                        d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52z"
+                        />
                         </svg>
                     </button>
                 </aside>
@@ -143,76 +173,80 @@
                     {% endif %}
                     <button id="close-qr" type="button">Exit</button>
                 </div>
-
-
-
-                <main id="rightside">
-            
-                  <div class="app-item">
-                <div class="icon-glass-box">
-
-                        <button type="submit" class="deleteButton" title="Delete">
-                          <svg height="1em" viewBox="0 0 512 512">
-                            <path
-                            d="M410.3 231l11.3-11.3-33.9-33.9-62.1-62.1L291.7 89.8l-11.3 11.3-22.6 22.6L58.6 322.9c-10.4 10.4-18 23.3-22.2 37.4L1 480.7c-2.5 8.4-.2 17.5 6.1 23.7s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L387.7 253.7 410.3 231zM160 399.4l-9.1 22.7c-4 3.1-8.5 5.4-13.3 6.9L59.4 452l23-78.1c1.4-4.9 3.8-9.4 6.9-13.3l22.7-9.1v32c0 8.8 7.2 16 16 16h32zM362.7 18.7L348.3 33.2 325.7 55.8 314.3 67.1l33.9 33.9 62.1 62.1 33.9 33.9 11.3-11.3 22.6-22.6 14.5-14.5c25-25 25-65.5 0-90.5L453.3 18.7c-25-25-65.5-25-90.5 0zm-47.4 168l-144 144c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6l144-144c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6z"
-                            ></path>
-                          </svg>
-                          
-                        </button>
-                        <a  target="_blank" rel="noopener noreferrer" class="logo-link">
-                        <img
-                            class="logo-box"
-                            
-                        />
-                        
-                    </a>
-                </div>
-            </div>
-
+                <main >
+                    {% for Url_read in url_reads %}
+                    <div class="app-item">
+                        <div class="icon-glass-box">
+                            <!-- Absolute positioned delete form in the corner -->
+        <form action="{{ url_for('delete_site_url', id=Url_read.id) }}" method="POST" class="delete-form">
+                                
+        <button  type="submit" class="deleteButton" title="Delete">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 50 59" class="bin" aria-hidden="true">
+          <path fill="#B5BAC1" d="M0 7.5C0 5.01472 2.01472 3 4.5 3H45.5C47.9853 3 50 5.01472 50 7.5V7.5C50 8.32843 49.3284 9 48.5 9H1.5C0.671571 9 0 8.32843 0 7.5V7.5Z"/>
+          <path fill="#B5BAC1" d="M17 3C17 1.34315 18.3431 0 20 0H29.3125C30.9694 0 32.3125 1.34315 32.3125 3V3H17V3Z"/>
+          <path fill="#B5BAC1" fill-rule="evenodd" clip-rule="evenodd" d="M2.18565 18.0974C2.08466 15.821 3.903 13.9202 6.18172 13.9202H43.8189C46.0976 13.9202 47.916 15.821 47.815 18.0975L46.1699 55.1775C46.0751 57.3155 44.314 59.0002 42.1739 59.0002H7.8268C5.68661 59.0002 3.92559 57.3155 3.83073 55.1775L2.18565 18.0974ZM18.0003 49.5402C16.6196 49.5402 15.5003 48.4209 15.5003 47.0402V24.9602C15.5003 23.5795 16.6196 22.4602 18.0003 22.4602C19.381 22.4602 20.5003 23.5795 20.5003 24.9602V47.0402C20.5003 48.4209 19.381 49.5402 18.0003 49.5402ZM29.5003 47.0402C29.5003 48.4209 30.6196 49.5402 32.0003 49.5402C33.381 49.5402 34.5003 48.4209 34.5003 47.0402V24.9602C34.5003 23.5795 33.381 22.4602 32.0003 22.4602C30.6196 22.4602 29.5003 23.5795 29.5003 24.9602V47.0402Z"/>
+          <path fill="#B5BAC1" d="M2 13H48L47.6742 21.28H2.32031L2 13Z"/>
+        </svg>
+      </button>
+      </form>
+    
+    <!-- Centered Logo Link -->
+    <a href="{{ Url_read.site_url }}" target="_blank" rel="noopener noreferrer" class="logo-link">
+        {% if Url_read.logo_url %}
+        <img class="logo-box"
+        src="{{ Url_read.logo_url }}"
+        alt="{{ Url_read.site_name }} logo"
+        title="{{ Url_read.site_name }}">
+        {% else %}
+        <img class="logo-box"
+        src="{{ url_for('static', filename='image/NoImage.png') }}"
+        alt="Fallback logo">
+        {% endif %}
+    </a>
+</div>
+</div>
+{% endfor %}
             <div class="app-item">
-                <button type="button" id="open-modal-additem-btn" class="icon-glass-box add-item-btn" title="Add item">
+                <button  type="button" id="open-modal-additem-btn" class="icon-glass-box add-item-btn" title="Add item" >
                     <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="29"
-                        height="29"
-                        fill="currentColor"
-                        viewBox="0 0 16 16"
-                        aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="29"
+                    height="29"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
                     >
                         <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
                         <path
-                            d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"
+                        d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"
                         />
                     </svg>
                 </button>
             </div>
-
-
-                </main>
-            </div>
-
-            <!-- Bookmarks (service cards) modal -->
-            <div class="modal-container" id="modal-container" role="dialog" aria-modal="true">
-                <div class="modal">
-                    <div class="modal-header">
-                        <div class="mdc-search-group">
-                            <svg class="mdc-search-icon" aria-hidden="true" viewBox="0 0 24 24">
-                                <path
-                                    d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"
+        </main>
+        </div>
+    <!-- Bookmarks (service cards) modal -->
+    <div class="modal-container" id="modal-container" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="mdc-search-group">
+                    <svg class="mdc-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path
+                        d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"
                                 />
                             </svg>
                             <input placeholder="Search" type="search" class="mdc-search-input" />
                         </div>
                         <button id="close-maintoolbar-btn" class="modal-close-btn" type="button" aria-label="Close">
                             <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="32"
-                                height="32"
-                                fill="currentColor"
-                                viewBox="0 0 16 16"
-                                aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="32"
+                            height="32"
+                            fill="currentColor"
+                            viewBox="0 0 16 16"
+                            aria-hidden="true"
                             >
-                                <path
+                            <path
                                     d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"
                                 />
                             </svg>
@@ -230,38 +264,34 @@
                 </div>
             </div>
             <!--! Add item modal -->
-
-           
-            <!-- </div> -->
-
-            <!-- Bookmarks (service cards) modal -->
-            <div class="modal-container" id="modal-container" role="dialog" aria-modal="true">
-                <div class="modal">
-                    <div class="modal-header">
-                        <div class="mdc-search-group">
-                            <svg class="mdc-search-icon" aria-hidden="true" viewBox="0 0 24 24">
-                                <path
+        <!-- </div> -->
+        <!-- Bookmarks (service cards) modal -->
+        <div class="modal-container" id="modal-container" role="dialog" aria-modal="true">
+            <div class="modal">
+                <div class="modal-header">
+                    <div class="mdc-search-group">
+                        <svg class="mdc-search-icon" aria-hidden="true" viewBox="0 0 24 24">
+                            <path
                                     d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"
-                                />
-                            </svg>
+                                    />
+                                </svg>
                             <input placeholder="Search" type="search" class="mdc-search-input" />
                         </div>
                         <button id="close-maintoolbar-btn" class="modal-close-btn" type="button" aria-label="Close">
                             <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="32"
-                                height="32"
-                                fill="currentColor"
-                                viewBox="0 0 16 16"
-                                aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="32"
+                            height="32"
+                            fill="currentColor"
+                            viewBox="0 0 16 16"
+                            aria-hidden="true"
                             >
-                                <path
-                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"
+                            <path
+                            d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"
                                 />
                             </svg>
                         </button>
                     </div>
-
                     <nav class="mdc-nav-bar">
                         <div class="mdc-nav-container">
                             <a class="mdc-nav-btn" href="#">Home</a>
@@ -270,7 +300,6 @@
                             <a class="mdc-nav-btn" href="#">FAQ</a>
                         </div>
                     </nav>
-
                     <div class="main-sites-card">
                         <article class="mdc-service-card">
                             <div class="mdc-card-icon" aria-hidden="true"></div>
@@ -278,11 +307,10 @@
                                 <div class="mdc-card-top">
                                     <h2 class="mdc-card-title"></h2>
                                     <button
-                                        class="mdc-card-delete-btn"
-                                        
-                                        type="button"
+                                    class="mdc-card-delete-btn"
+                                    type="button"
                                     >
-                                        <svg
+                                    <svg
                                             viewBox="0 0 24 24"
                                             fill="none"
                                             stroke="currentColor"
@@ -290,13 +318,13 @@
                                             stroke-linecap="round"
                                             stroke-linejoin="round"
                                             aria-hidden="true"
-                                        >
+                                            >
                                             <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
                                         </svg>
                                     </button>
                                 </div>
                                 <a class="mdc-card-url" target="_blank" rel="noopener noreferrer"
-                                    ></a
+                                ></a
                                 >
                                 <div class="mdc-card-menu">
                                     <button type="button" class="mdc-card-menu-trigger">
@@ -312,96 +340,91 @@
                                 </div>
                             </div>
                         </article>
-                        
                     </div>
                 </div>
             </div>
             <!-- ! site url btn -->
-             
-               <form action="{{ url_for('update_site_url', id=edit_site) if edit_site else url_for('index') }}" method="POST" class="modal-additem-container" id="modal-additem-container">
-                 <div class="modal-additem">
+            <form action="{{ url_for('update_site_url', id=edit_site) if edit_site else url_for('index') }}" method="POST" class="modal-additem-container" id="modal-additem-container">
+                <div class="modal-additem">
                    <input type="hidden" name="form_type" value="add_site" />
-                    <label for="bookmark-id">Add URL</label>
-                    <input id="bookmark-id"
-                     name="site_url"
-                    class="bookmar-input" placeholder="www.google.com" type="url" name="site_url" 
-                    value="{{ edit_site.site_url if edit_site else '' }}"
-                    required />
-                    {% if edit_site_url %}
-                    <button
-                    id="delete-note-btn"
-                    type="submit"
-                    formaction="{{ url_for('delete_site_url', id=edit_site.id) }}"
-                    formnovalidate
-                    class="ui-note-delete-btn"
-                    >
-                    Delete
-                  </button>
-                  {% endif %}
-                  <button type="submit" id="Additem-id-btn">Enter</button>
-                
+                   <label for="bookmark-id">Add URL</label>
+                   <input id="bookmark-id"
+                   name="site_url"
+                   class="bookmar-input" placeholder="www.google.com" type="url" name="site_url" 
+                   value="{{ edit_site.site_url if edit_site else '' }}"
+                   required />
+                   {% if edit_site_url %}
+                   <button
+                   id="delete-note-btn"
+                   type="submit"
+                   formaction="{{ url_for('delete_site_url', id=edit_site.id) }}"
+                   formnovalidate
+                   class="ui-note-delete-btn"
+                   >
+                   Delete
+                </button>
+                {% endif %}
+                <button type="submit" id="Additem-id-btn">Enter</button>
             </form>
           </div>
-
-            <!--! Notes modal -->
-            <div
+          <!--! Notes modal -->
+          <div
                 class="modal-container--notes {% if edit_note %}show{% endif %}"
                 id="modal-container--notes"
                 role="dialog"
                 aria-modal="true"
-            >
+                >
                 <div class="modal-notes">
                     <div class="modal-header">
                         <div class="notes-search-group">
                             <svg class="notes-search-icon" aria-hidden="true" viewBox="0 0 24 24">
                                 <path
-                                    d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"
+                                d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"
                                 />
                             </svg>
                             <input placeholder="Search notes" type="search" class="notes-search-input" />
                         </div>
                         <button id="new-notes-btn" type="button" onclick="resetNoteEditor()">
                             <svg
-                                aria-hidden="true"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                viewBox="0 0 24 24"
-                                fill="none"
+                            aria-hidden="true"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            fill="none"
                             >
                                 <path
-                                    d="M13.5 3H12H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H11M13.5 3L19 8.625M13.5 3V7.625C13.5 8.17728 13.9477 8.625 14.5 8.625H19M19 8.625V11.8125"
-                                    stroke-linejoin="round"
-                                    stroke-linecap="round"
+                                d="M13.5 3H12H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H11M13.5 3L19 8.625M13.5 3V7.625C13.5 8.17728 13.9477 8.625 14.5 8.625H19M19 8.625V11.8125"
+                                stroke-linejoin="round"
+                                stroke-linecap="round"
                                 />
                                 <path
-                                    d="M17 15V18M17 21V18M17 18H14M17 18H20"
-                                    stroke-linejoin="round"
+                                d="M17 15V18M17 21V18M17 18H14M17 18H20"
+                                stroke-linejoin="round"
                                     stroke-linecap="round"
-                                />
-                            </svg>
-                            New Note
-                        </button>
-                        <button
+                                    />
+                                </svg>
+                                New Note
+                            </button>
+                            <button
                             id="notes-modal-close-btn"
                             type="button"
                             class="modal-close-btn"
                             aria-label="Close notes"
                         >
-                            <svg
+                        <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="32"
                                 height="32"
                                 fill="currentColor"
                                 viewBox="0 0 16 16"
                                 aria-hidden="true"
-                            >
+                                >
                                 <path
-                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"
+                                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"
                                 />
                             </svg>
                         </button>
                     </div>
-
                     <div class="main-notes-card">
                         {% for notes_modal in notes_modals %}
                         <div class="note_card">
@@ -414,16 +437,16 @@
                             <div class="note_card__arrow">
                                 <a href="{{ url_for('edit_notes', id=notes_modal.id) }}" aria-label="Edit note">
                                     <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        height="15"
-                                        width="15"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    height="15"
+                                    width="15"
                                     >
-                                        <path
-                                            fill="#fff"
+                                    <path
+                                    fill="#fff"
                                             d="M13.4697 17.9697C13.1768 18.2626 13.1768 18.7374 13.4697 19.0303C13.7626 19.3232 14.2374 19.3232 14.5303 19.0303L20.3232 13.2374C21.0066 12.554 21.0066 11.446 20.3232 10.7626L14.5303 4.96967C14.2374 4.67678 13.7626 4.67678 13.4697 4.96967C13.1768 5.26256 13.1768 5.73744 13.4697 6.03033L18.6893 11.25H4C3.58579 11.25 3.25 11.5858 3.25 12C3.25 12.4142 3.58579 12.75 4 12.75H18.6893L13.4697 17.9697Z"
-                                        ></path>
+                                            ></path>
                                     </svg>
                                 </a>
                             </div>
@@ -431,18 +454,17 @@
                         {% endfor %}
                     </div>
                 </div>
-
                 <div class="notes-editor-container {% if edit_note %}show{% endif %}" id="notes-editor-container">
                     <form
-                        id="note-editor-form"
+                    id="note-editor-form"
                         action="{{ url_for('update_notes', id=edit_note.id) if edit_note else url_for('index') }}"
                         method="POST"
                         class="note-form"
                     >
                         <input type="hidden" name="form_type" value="take_notes" />
                         <input
-                            id="note-title"
-                            class="note-title-input"
+                        id="note-title"
+                        class="note-title-input"
                             name="note_title"
                             placeholder="Untitled Note"
                             value="{{ edit_note.note_title if edit_note else '' }}"
@@ -457,7 +479,6 @@
                         >
 {{ edit_note.note_content if edit_note else '' }}</textarea
                         >
-
                         <div class="del-new-note-btns">
                             {% if edit_note %}
                             <button id="save-notes-btn" type="submit">Save</button>
@@ -477,57 +498,24 @@
                     </form>
                 </div>
             </div>
-
-            <div id="quotes-collection">Lorem ipsum dolor sit amet consectetur adipisicing elit.</div>
+            <!-- <div id="quotes-collection">Lorem ipsum dolor sit amet consectetur adipisicing elit.</div> -->
             <!-- Search bar -->
-            <form class="formsearch" role="search">
-                <svg width="17" height="16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path
-                        d="M7.667 12.667A5.333 5.333 0 107.667 2a5.333 5.333 0 000 10.667zM14.334 14l-2.9-2.9"
-                        stroke="currentColor"
-                        stroke-width="1.333"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    />
-                </svg>
-                <input
-                    class="browser_search"
-                    placeholder="Search the Internet..."
-                    name="browser_search"
-                    value="browser_search"
-                    type="text"
-                />
-                <div class="select-box" id="selectBox">
-                    <select name="provider">
-                        <option value="DuckDuckGo">DuckDuckGo</option>
-                        <option value="Google">Google</option>
-                        <option value="Perplexity">Perplexity</option>
-                        <div class="dropdown-footer">
-                            <button type="reset" class="btn-secondary">Reset</button>
-                            <button type="submit" class="btn-primary">Confirm</button>
-                        </div>
-                    </select>
-                </div>
-                <button type="submit"></button>
-            </form>
+            
         </div>
         <script src="{{ url_for('static', filename='script/drag.js') }}"></script>
         <script src="{{ url_for('static', filename='script/popups.js') }}"></script>
         <script src="{{ url_for('static', filename='script/script.js') }}"></script>
         <script src="{{ url_for('static', filename='script/camera.js') }}"></script>
-
         <script>
             function resetNoteEditor() {
                 const form = document.getElementById("note-editor-form");
                 const titleInput = document.getElementById("note-title");
                 const contentInput = document.getElementById("note-content");
                 const deleteBtn = document.getElementById("delete-note-btn");
-
                 form.action = "{{ url_for('index') }}";
                 titleInput.value = "";
                 contentInput.value = "";
                 if (deleteBtn) deleteBtn.remove();
-
                 document.getElementById("notes-editor-container").classList.add("show");
             }
         </script>

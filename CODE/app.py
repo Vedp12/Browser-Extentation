@@ -13,6 +13,10 @@ import flask_sqlalchemy
 from templates.models import db, URLmodal, NOTEmodal
 from datetime import datetime
 
+import os
+import random
+from pathlib import Path
+
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 app = Flask(__name__)
@@ -60,6 +64,47 @@ def extract_logo(url):
         # Network or parsing failure: fall back to the Google favicon service.
         pass
     return fallback
+
+
+WALLPAPER_DIR = os.path.join(app.static_folder, "allwallpaper")
+
+@app.route("/")
+def wallpaper():
+    files = [f for f in os.listdir(WALLPAPER_DIR)
+             if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))]
+    if not files:
+        return "No wallpapers found", 404
+
+    chosen = random.choice(files)          # always a real file
+    wallpaper_url = url_for("static", filename=f"allwallpaper/{chosen}")
+    return render_template("index.html", wallpaper=wallpaper_url)
+
+
+"""
+from flask import render_template
+
+@app.route("/")
+def index():
+    names = os.listdir(UPLOAD_FOLDER)
+    images = [n for n in names if n.lower().endswith((".png", ".jpg", ".jpeg", ".gif"))]
+    texts  = [n for n in names if n.lower().endswith(".txt")]
+    return render_template("index.html", images=images, texts=texts)
+"""
+
+"""
+import os
+import random
+from pathlib import Path
+filepath =(r"/home/ved/Documents/Browser-Extentation/CODE/static/allwallpaper/")
+print(len(os.listdir(filepath)))
+
+random_img_file = random.randint(1,24)
+fullpath = f"{filepath}{random_img_file}.jpg"
+if Path(fullpath).is_file():
+    print(fullpath)
+else:
+    print("NONO")
+    """
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -144,11 +189,9 @@ def edit_notes(id):
     note = db.get_or_404(NOTEmodal, id)
     return render_template(
         "index.html",
-        url_reads=URLmodal.query.all(),
+        # url_reads=URLmodal.query.all(),
         notes_modals=NOTEmodal.query.all(),
         edit_note=note,
-        edit_site=site,
-        
         qr_code=None,
     )
 

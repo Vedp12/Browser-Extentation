@@ -18,7 +18,7 @@ class URLmodal(db.Model):
         return {
             "id": self.id,
             "site_url": self.site_url,
-            "site_name": self.site_name,
+            "site_name": self.site_name
             "logo_url": self.logo_url,
             "created_at": (self.created_at.isoformat() if self.created_at else None),
         }
