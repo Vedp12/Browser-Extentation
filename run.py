@@ -1,4 +1,4 @@
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, redirect, render_template, request, url_for, jsonify
 import os
 import re
 import time
@@ -8,12 +8,9 @@ import qrcode
 import requests
 import tldextract
 from bs4 import BeautifulSoup
-
 import flask_sqlalchemy
 from templates.models import db, URLmodal, NOTEmodal
 from datetime import datetime
-
-import os
 import random
 from pathlib import Path
 
@@ -28,6 +25,9 @@ with app.app_context():
     db.create_all()
 
 
+@app.route("/debug/routes")
+def debug_routes():
+    return "<br>".join(str(rule) for rule in app.url_map.iter_rules())
 
 
 def normalize_url(raw):
@@ -66,45 +66,22 @@ def extract_logo(url):
     return fallback
 
 
-WALLPAPER_DIR = os.path.join(app.static_folder, "allwallpaper")
+WALLPAPER_DIR = os.path.join(app.root_path, "static", "allwallpaper")
 
-@app.route("/")
-def wallpaper():
-    files = [f for f in os.listdir(WALLPAPER_DIR)
-             if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))]
-    if not files:
-        return "No wallpapers found", 404
-
-    chosen = random.choice(files)          # always a real file
-    wallpaper_url = url_for("static", filename=f"allwallpaper/{chosen}")
-    return render_template("index.html", wallpaper=wallpaper_url)
+ALLOWED_WALLPAPER_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 
 
-"""
-from flask import render_template
+def get_wallpaper_files():
+    if not os.path.isdir(WALLPAPER_DIR):
+        return []
 
-@app.route("/")
-def index():
-    names = os.listdir(UPLOAD_FOLDER)
-    images = [n for n in names if n.lower().endswith((".png", ".jpg", ".jpeg", ".gif"))]
-    texts  = [n for n in names if n.lower().endswith(".txt")]
-    return render_template("index.html", images=images, texts=texts)
-"""
+    return [
+        filename
+        for filename in os.listdir(WALLPAPER_DIR)
+        if os.path.isfile(os.path.join(WALLPAPER_DIR, filename))
+        and os.path.splitext(filename)[1].lower() in ALLOWED_WALLPAPER_EXTENSIONS
+    ]
 
-"""
-import os
-import random
-from pathlib import Path
-filepath =(r"/home/ved/Documents/Browser-Extentation/CODE/static/allwallpaper/")
-print(len(os.listdir(filepath)))
-
-random_img_file = random.randint(1,24)
-fullpath = f"{filepath}{random_img_file}.jpg"
-if Path(fullpath).is_file():
-    print(fullpath)
-else:
-    print("NONO")
-    """
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -112,11 +89,26 @@ def index():
     qr_code_url = None
     if request.method == "GET":
         form_type = request.form.get("form_type")
-        
+
+            # * Browser search result ----------------------------------------------------------------------- -->
+        # if form_type == "browser_search_result":
+        #     # browser_search = request.form.get("browser_search")
+        #     provider = request.form.get("provider")
+        #     raw_search = request.form.get("browser_search").replace(' ','+')
+        #     if provider == "Google":
+        #         url = f"https://www.google.com/search?q={raw_search}"
+        #         return redirect(url)
+        #     elif provider == "DuckDuckGo":
+        #         url = f"https://duckduckgo.com/?q={raw_search}"
+        #         return redirect(url)
+        #     elif provider == "Perplexity":
+        #         url = f"https://www.perplexity.ai?q={raw_search}"
+        #         return redirect(url)
+
     elif request.method == "POST":
         form_type = request.form.get("form_type")
 
-# * Generate QR ----------------------------------------------------------------------- -->
+        # * Generate QR ----------------------------------------------------------------------- -->
 
         if form_type == "generate_qr":
             data = request.form.get("data", "").strip()
@@ -129,7 +121,7 @@ def index():
                     "static", filename="image/qr_code.png", v=int(time.time())
                 )
 
-# * ADD SITE----------------------------------------------------------------------- -->
+        # * ADD SITE----------------------------------------------------------------------- -->
         elif form_type == "add_site":
             raw = request.form.get("site_url", "").strip()
             if raw:
@@ -144,34 +136,36 @@ def index():
                 db.session.commit()
             return redirect(url_for("index"))
 
-# * Notes ----------------------------------------------------------------------- -->
+        # * Notes ----------------------------------------------------------------------- -->
 
         elif form_type == "take_notes":
             DateTime = datetime.now()
             title = request.form.get("note_title", "").strip()
             content = request.form.get("note_content", "").strip()
             if title and content:
-                db.session.add(NOTEmodal(note_title=title, note_content=content,created_at=DateTime))
+                db.session.add(
+                    NOTEmodal(
+                        note_title=title, note_content=content, created_at=DateTime
+                    )
+                )
                 db.session.commit()
             return redirect(url_for("index"))
+# ----------------------------------------------------------------------- -->
+        elif form_type == "browser_search_result":
+            # browser_search = request.form.get("browser_search")
+            provider = request.form.get("provider")
+            raw_search = request.form.get("browser_search").replace(' ','+')
+            if provider == "Google":
+                url = f"https://www.google.com/search?q={raw_search}"
+                return redirect(url)
+            elif provider == "DuckDuckGo":
+                url = f"https://duckduckgo.com/?q={raw_search}"
+                return redirect(url)
+            elif provider == "Perplexity":
+                url = f"https://www.perplexity.ai?q={raw_search}"
+                return redirect(url)
 
-            
-# * Browser search result ----------------------------------------------------------------------- -->
-        # elif form_type == "browser_search_result":
-        #     # browser_search = request.form.get("browser_search")
-        #     provider = request.form.get("provider")
-        #     raw_search = request.form.get("browser_search").replace(' ','+')
-        #     if provider == "Google":
-        #         url = f"https://www.google.com/search?q={raw_search}"
-        #         return redirect(url)
-        #     elif provider == "DuckDuckGo":
-        #         url = f"https://duckduckgo.com/?q={raw_search}"
-        #         return redirect(url)
-        #     elif provider == "Perplexity":
-        #         url = f"https://www.perplexity.ai?q={raw_search}"
-        #         return redirect(url)
 
-           
     return render_template(
         "index.html",
         url_reads=URLmodal.query.all(),
@@ -179,9 +173,21 @@ def index():
         qr_code=qr_code_url,
         edit_note=None,
         edit_site=None,
-        
     )
 
+
+@app.route("/api/wallpaper")
+def random_wallpaper():
+    files = get_wallpaper_files()
+
+    if not files:
+        return jsonify({"wallpaper_url": None}), 404
+
+    chosen = random.choice(files)
+
+    wallpaper_url = url_for("static", filename=f"allwallpaper/{chosen}")
+
+    return jsonify({"wallpaper_url": wallpaper_url})
 
 
 @app.route("/notes/<int:id>/edit", methods=["GET"])
@@ -208,6 +214,7 @@ def update_notes(id):
         db.session.commit()
     return redirect(url_for("index"))
 
+
 @app.route("/notes/<int:id>/delete", methods=["DELETE"])
 def delete_notes(id):
     note = db.get_or_404(NOTEmodal, id)
@@ -215,10 +222,11 @@ def delete_notes(id):
     db.session.commit()
     return redirect(url_for("index"))
 
-# ! site url CRUDS 
-@app.route("/site_url/<int:id>/edit",methods=["GET"])
+
+# ! site url CRUDS
+@app.route("/site_url/<int:id>/edit", methods=["GET"])
 def edit_site_url(id):
-    site= db.get_or_404(URLmodal,id)
+    site = db.get_or_404(URLmodal, id)
     return render_template(
         "index.html",
         url_reads=URLmodal.query.all(),
@@ -227,14 +235,17 @@ def edit_site_url(id):
         edit_note=note,
         qr_code=None,
     )
-@app.route("/site_url/<int:id>/update",methods=["POST"])
+
+
+@app.route("/site_url/<int:id>/update", methods=["POST"])
 def update_site_url(id):
-    site=db.get_or_404(URLmodal,id)
-    site_url=request.form.get("site_url")
-    site_name=site_label(url),
-    logo_url=extract_logo(url),
+    site = db.get_or_404(URLmodal, id)
+    site_url = request.form.get("site_url")
+    site_name = (site_label(url),)
+    logo_url = (extract_logo(url),)
     db.session.commit()
     return redirect(url_for("index"))
+
 
 @app.route("/site_url/<int:id>/delete", methods=["POST"])
 def delete_site_url(id):

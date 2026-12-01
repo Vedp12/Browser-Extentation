@@ -8,11 +8,23 @@
         <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
         <script src="https://unpkg.com/htmx.org@2.0.4"></script>
         <style>
+            
+            
+        #body-image-wallpaper {
+            /* background-color: #111827; fallback while image loads */
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+
 
         </style>
     </head>
     <body
-    class="bg-cover bg-no-repeat bg-fixed min-h-screen" style="background-image: url('{{ wallpaper }}');"
+    class="bg-cover bg-no-repeat bg-fixed min-h-screen" id="body-image-wallpaper" 
     >
     <div class="page-wrap">
     <header class="pfd-wrap" id="pfdWrap">
@@ -22,7 +34,37 @@
                     <span class="pfd-name">Ved Patel</span>
                 </button>
     </header>
-    <form class="formsearch" role="search">
+    
+
+<!-- <form class="formsearch" role="search">
+    
+    <svg class="search-icon" width="17" height="16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+            d="M7.667 12.667A5.333 5.333 0 107.667 2a5.333 5.333 0 000 10.667zM14.334 14l-2.9-2.9"
+            stroke="currentColor"
+            stroke-width="1.333"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
+    </svg>
+     <input type="hidden" value="browser_search_result" name="browser_search_result">
+    <input
+        class="browser_search"
+        placeholder="Search the Internet..."
+        type="text"  
+        />
+    <span class="divider"></span>
+<div class="select-box">
+        <select class="search-engine" name="provider" value="provider" aria-label="Search Engine">
+            <option class="browser-options" value="DuckDuckGo">DuckDuckGo</option>
+            <option class="browser-options" value="Google">Google</option>
+            <option class="browser-options" value="Perplexity">Perplexity</option>
+        </select>
+    </div>
+    <button type="submit" class="submit-btn">Search</button>
+</form> -->
+
+ <form class="formsearch" role="search" method="POST">
                 <svg width="17" height="16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path
                         d="M7.667 12.667A5.333 5.333 0 107.667 2a5.333 5.333 0 000 10.667zM14.334 14l-2.9-2.9"
@@ -32,6 +74,7 @@
                         stroke-linejoin="round"
                     />
                 </svg>
+                <input type="hidden" name="form_type" value="browser_search_result" />
                 <input
                     class="browser_search"
                     placeholder="Search the Internet..."
@@ -44,15 +87,15 @@
                         <option value="DuckDuckGo">DuckDuckGo</option>
                         <option value="Google">Google</option>
                         <option value="Perplexity">Perplexity</option>
-                        <div class="dropdown-footer">
-                            <button type="reset" class="btn-secondary">Reset</button>
-                            <button type="submit" class="btn-primary">Confirm</button>
-                        </div>
+
                     </select>
                 </div>
                 <button type="submit"></button>
-            </form>
-            <div class="main_content_sidebar" id="sidebar">
+    </form> `
+
+
+
+        <div class="main_content_sidebar" id="sidebar">
                 <!-- Sidebar rail -->
                 <aside class="sidebar-rail">
                     <button
@@ -506,7 +549,7 @@
         <script src="{{ url_for('static', filename='script/popups.js') }}"></script>
         <script src="{{ url_for('static', filename='script/script.js') }}"></script>
         <script src="{{ url_for('static', filename='script/camera.js') }}"></script>
-        <script>
+        <!-- <script>
             function resetNoteEditor() {
                 const form = document.getElementById("note-editor-form");
                 const titleInput = document.getElementById("note-title");
@@ -517,7 +560,7 @@
                 contentInput.value = "";
                 if (deleteBtn) deleteBtn.remove();
                 document.getElementById("notes-editor-container").classList.add("show");
-            }
-        </script>
-    </body>
+            <!-- } -->
+        <script src="{{ url_for('static', filename='script/wallpaper.js') }}"></script>
+</body>
 </html>

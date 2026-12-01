@@ -11,8 +11,6 @@ api = Blueprint("api", __name__, url_prefix="/api")
 # =====================================
 
 
-
-
 # GET ALL WEBSITES
 @api.route("/sites", methods=["GET"])
 def get_sites():
@@ -277,5 +275,3 @@ def delete_note(note_id):
     db.session.commit()
 
     return jsonify({"success": True, "message": "Note deleted successfully"}), 200
-
-

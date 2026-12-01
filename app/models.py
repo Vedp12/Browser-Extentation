@@ -1,8 +1,9 @@
 from datetime import datetime, timezone
 from app.extensions import db
+
+
 def current_time():
     return datetime.now(timezone.utc)
-
 
 
 class URLmodal(db.Model):
@@ -14,15 +15,15 @@ class URLmodal(db.Model):
     created_at = db.Column(
         db.DateTime(timezone=True), default=current_time, nullable=False
     )
+
     def to_dict(self):
         return {
             "id": self.id,
             "site_url": self.site_url,
-            "site_name": self.site_name
+            "site_name": self.site_name,
             "logo_url": self.logo_url,
             "created_at": (self.created_at.isoformat() if self.created_at else None),
         }
-
 
 
 class NOTEmodal(db.Model):
@@ -39,6 +40,7 @@ class NOTEmodal(db.Model):
         onupdate=current_time,
         nullable=False,
     )
+
     def to_dict(self):
         return {
             "id": self.id,
@@ -49,7 +51,6 @@ class NOTEmodal(db.Model):
         }
 
 
-
 class QRmodal(db.Model):
     __tablename__ = "qr_codes"
     id = db.Column(db.Integer, primary_key=True)
@@ -58,6 +59,7 @@ class QRmodal(db.Model):
     created_at = db.Column(
         db.DateTime(timezone=True), default=current_time, nullable=False
     )
+
     def to_dict(self):
         return {
             "id": self.id,

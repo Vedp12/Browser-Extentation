@@ -1287,141 +1287,94 @@ a {
   overflow: hidden;
 }
 
+
+/* Form acts as the unified input container */
 .formsearch {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: min(90%, 560px);
-  height: 2.7em;
-  margin: 0 auto;
-  padding-inline: 0.8em;
-  border-radius: 0.9rem;
-  background: rgba(255, 255, 255, 0.85);
-  color: #000;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 0 10px rgba(33, 26, 26, 0.1);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    height: 46px;
+    padding: 0 6px 0 14px;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 9999px; /* Pill shape */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    margin-left:25%;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.formsearch button {
-  border: none;
-  background: none;
-  color: #8b8ba7;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
+/* Highlight the whole bar when either the input or dropdown is focused */
+.formsearch:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
+.search-icon {
+    color: #6b7280;
+    flex-shrink: 0;
+    margin-right: 10px;
+}
+
+/* Seamless text input */
 .browser_search {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding-inline: 0.5em;
-  font-size: 0.9rem;
-  border: none;
-  outline: none;
-  background: transparent;
+    flex: 1;
+    min-width: 0; /* Prevents flex overflow on small screens */
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    
+    color: #111827;
 }
 
-/* Search engine selector */
+/* Subtle vertical separator */
+.divider {
+    width: 1px;
+    height: 22px;
+    background-color: #e5e7eb;
+    margin: 0 8px;
+}
+
+/* Dropdown wrapper with custom chevron arrow */
 .select-box {
-  position: relative;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 50px;
-  height: 35px;
-  border-radius: 6px;
-  cursor: pointer;
-  user-select: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+    
 }
 
-.selected {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  background: none;
-  border: none;
-  cursor: pointer;
+.select-box .search-engine {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 6px 24px 6px 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    border-radius: 6px;
 }
 
-.selected img,
-.option img {
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
-  object-fit: contain;
+.select-box select:hover {
+    background-color: #f3f4f6;
 }
 
-.arrow {
-  font-size: 10px;
-  color: #000;
-  margin-left: 4px;
-  transition: transform 0.2s;
+/* Custom CSS down-arrow */
+.select-box::after {
+    content: "";
+    position: absolute;
+    right: 8px;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #6b7280;
+    pointer-events: none; /* Lets clicks pass straight through to the <select> */
 }
-
-.select-box.open .arrow {
-  transform: rotate(180deg);
-}
-
-.options {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  display: none;
-  width: 50px;
-  overflow: hidden;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  z-index: 10;
-}
-
-.select-box.open .options {
-  display: block;
-}
-
-.option {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-  cursor: pointer;
-}
-
-.option:hover {
-  background: #eef2ff;
-}
-
-/* ==========================================================================
-   12. Responsive
-   ========================================================================== */
-@media (max-width: 768px) {
-  #sidebar {
-    flex-direction: column;
-  }
-
-  .sidebar-rail {
-    flex-direction: row;
-    width: 100%;
-    flex: 0 0 auto;
-    height: auto;
-    padding: 8px;
-    justify-content: space-around;
-  }
-
-  .formsearch {
-    width: 100%;
-  }
-
-  .preset-grid,
-  .countdown-actions {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .mdc-service-card,
-  .notes-service-card {
-    width: 100%;
-  }
+.browser-options{
+  border-radius:12px;
 }
