@@ -2,7 +2,7 @@ from flask import Flask, redirect, render_template, request, url_for, jsonify
 import os
 import re
 import time
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse,parse_qsl, urlencode, urlparse, urlunparse
 from flask_moment import Moment
 import qrcode
 import requests
@@ -13,6 +13,7 @@ from templates.models import db, URLmodal, NOTEmodal
 from datetime import datetime
 import random
 from pathlib import Path
+# from urllib.parse import , urlunparse
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
@@ -83,27 +84,54 @@ def get_wallpaper_files():
     ]
 
 
+TRACKING_PARAMS = {
+    "fbclid",
+    "gclid",
+    "dclid",
+    "msclkid",
+    "igshid",
+    "si",
+    "mc_cid",
+    "mc_eid",
+    "ref",
+    "ref_src",
+    "ref_url",
+    "yclid",
+    "_hsenc",
+    "_hsmi",
+}
+
+# Prefixes for groups of tracking parameters (e.g., utm_source, utm_medium)
+TRACKING_PREFIXES = ("utm_", "vero_", "wickedid", "oly_")
+
+
+def clean_url(raw_url: str) -> str:
+    # Ensure scheme exists so urlparse works properly
+    if not raw_url.startswith(("http://", "https://")):
+        raw_url = "https://" + raw_url
+
+    parsed = urlparse(raw_url)
+    query_params = parse_qsl(parsed.query, keep_blank_values=True)
+
+    # Filter out tracking parameters while keeping functional ones (like ?v= or ?q=)
+    cleaned_params = [
+        (k, v)
+        for k, v in query_params
+        if k.lower() not in TRACKING_PARAMS
+        and not k.lower().startswith(TRACKING_PREFIXES)
+    ]
+
+    # Rebuild the URL
+    new_query = urlencode(cleaned_params)
+    cleaned_parsed = parsed._replace(query=new_query)
+    return urlunparse(cleaned_parsed)
 
 @app.route("/", methods=["GET", "POST"])
 def index():
     qr_code_url = None
+    cleaned = None
     if request.method == "GET":
         form_type = request.form.get("form_type")
-
-            # * Browser search result ----------------------------------------------------------------------- -->
-        # if form_type == "browser_search_result":
-        #     # browser_search = request.form.get("browser_search")
-        #     provider = request.form.get("provider")
-        #     raw_search = request.form.get("browser_search").replace(' ','+')
-        #     if provider == "Google":
-        #         url = f"https://www.google.com/search?q={raw_search}"
-        #         return redirect(url)
-        #     elif provider == "DuckDuckGo":
-        #         url = f"https://duckduckgo.com/?q={raw_search}"
-        #         return redirect(url)
-        #     elif provider == "Perplexity":
-        #         url = f"https://www.perplexity.ai?q={raw_search}"
-        #         return redirect(url)
 
     elif request.method == "POST":
         form_type = request.form.get("form_type")
@@ -150,14 +178,22 @@ def index():
                 )
                 db.session.commit()
             return redirect(url_for("index"))
-# ----------------------------------------------------------------------- -->
+        
+        # * Url shortner result ----------------------------------------------------------------------- -->
+        elif form_type == "url_shortner":
+            
+            raw_url = request.form.get("tracker_Url_text", "").strip()
+            if raw_url:
+                    cleaned = clean_url(raw_url)
+        
+        # * Browser search result ----------------------------------------------------------------------- -->
         elif form_type == "browser_search_result":
             # browser_search = request.form.get("browser_search")
             provider = request.form.get("provider")
             raw_search = request.form.get("browser_search").replace(' ','+')
             if provider == "Google":
                 url = f"https://www.google.com/search?q={raw_search}"
-                return redirect(url)
+                return redirect( url)
             elif provider == "DuckDuckGo":
                 url = f"https://duckduckgo.com/?q={raw_search}"
                 return redirect(url)
@@ -171,6 +207,7 @@ def index():
         url_reads=URLmodal.query.all(),
         notes_modals=NOTEmodal.query.all(),
         qr_code=qr_code_url,
+        cleaned=cleaned, 
         edit_note=None,
         edit_site=None,
     )
@@ -231,6 +268,7 @@ def edit_site_url(id):
         "index.html",
         url_reads=URLmodal.query.all(),
         notes_modals=NOTEmodal.query.all(),
+        cleaned=cleaned,
         edit_site=site,
         edit_note=note,
         qr_code=None,

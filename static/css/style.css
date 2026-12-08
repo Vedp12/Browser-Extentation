@@ -1,6 +1,3 @@
-/* ==========================================================================
-   1. Base / reset
-   ========================================================================== */
 *,
 *::before,
 *::after {
@@ -8,12 +5,10 @@
   margin: 0;
   padding: 0;
 }
-
 html,
 body {
   height: 100%;
 }
-
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: #f1f5f9;
@@ -21,28 +16,20 @@ body {
   color: #0f172a;
   -webkit-font-smoothing: antialiased;
 }
-
 img {
   max-width: 100%;
   display: block;
 }
-
 button {
   font: inherit;
   color: inherit;
 }
-
 a {
   color: inherit;
 }
-
 [hidden] {
   display: none !important;
 }
-
-/* ==========================================================================
-   2. Shared glass style and utilities
-   ========================================================================== */
 :root {
   --glass-bg: rgba(255, 255, 255, 0.17);
   --glass-border: rgba(255, 255, 255, 0.2);
@@ -52,7 +39,6 @@ a {
   --radius-md: 14px;
   --radius-sm: 10px;
 }
-
 .glass {
   background-color: var(--glass-bg);
   border: 2px solid var(--glass-border);
@@ -61,10 +47,6 @@ a {
   -webkit-backdrop-filter: blur(20px);
   box-shadow: var(--glass-shadow);
 }
-
-/* ==========================================================================
-   3. Page layout
-   ========================================================================== */
 .page-wrap {
   display: flex;
   flex-direction: column;
@@ -74,10 +56,6 @@ a {
   padding: 16px;
   min-height: 100vh;
 }
-
-/* ==========================================================================
-   4. Top bar (clock + profile)
-   ========================================================================== */
 .pfd-wrap {
   display: flex;
   justify-content: space-between;
@@ -90,14 +68,12 @@ a {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
-
 #currentTime {
   font-size: 15px;
   font-weight: 800;
   color: #0f172a;
   font-variant-numeric: tabular-nums;
 }
-
 .pfd-trigger {
   display: flex;
   align-items: center;
@@ -106,7 +82,6 @@ a {
   border: none;
   cursor: pointer;
 }
-
 .pfd-avatar {
   width: 32px;
   height: 32px;
@@ -114,16 +89,11 @@ a {
   object-fit: cover;
   flex-shrink: 0;
 }
-
 .pfd-name {
   font-size: 13.5px;
   font-weight: 700;
   color: #1e293b;
 }
-
-/* ==========================================================================
-   5. Sidebar + rail
-   ========================================================================== */
 #sidebar {
   display: flex;
   flex-direction: row;
@@ -133,17 +103,12 @@ a {
   min-height: 40vh;
   position: relative;
 }
-
 .sidebar-rail {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  flex: 0 0 70px;
-  width: 70px;
-  /* min-height: 30px; */
-  max-height: 275px;
-  padding: 12px 0;
+  gap: 10px;
+  padding: 10px 0;
   border-radius: 14px;
   background-color: var(--glass-bg);
   border: 2px solid var(--glass-border);
@@ -151,7 +116,6 @@ a {
   -webkit-backdrop-filter: blur(20px);
   box-shadow: var(--glass-shadow);
 }
-
 .sidebar-item {
   display: flex;
   align-items: center;
@@ -166,13 +130,11 @@ a {
   cursor: pointer;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
-
 .sidebar-item svg {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
 }
-
 .sidebar-item:hover,
 .sidebar-item:focus-visible,
 .sidebar-item[aria-expanded="true"] {
@@ -180,10 +142,6 @@ a {
   color: var(--accent);
   outline: none;
 }
-
-/* ==========================================================================
-   6. Floating panels (QR, timer)
-   ========================================================================== */
 .floating-panel {
   position: fixed;
   top: 50%;
@@ -200,26 +158,22 @@ a {
   transition: opacity 0.4s ease;
   z-index: 999;
 }
-
 .floating-panel.show {
   opacity: 1;
   pointer-events: auto;
 }
-
 #qr-modal-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
 }
-
 .qr-form {
   display: flex;
   flex-direction: column;
   gap: 10px;
   width: 100%;
 }
-
 .qr-form input[type="text"] {
   width: 100%;
   height: 44px;
@@ -229,11 +183,9 @@ a {
   outline: none;
   font-size: 0.95rem;
 }
-
 .qr-form input[type="text"]:focus {
   border-color: #449ff9;
 }
-
 .qr-form button,
 #close-qr {
   height: 44px;
@@ -246,37 +198,30 @@ a {
   cursor: pointer;
   transition: background 0.2s ease, transform 0.1s ease;
 }
-
 .qr-form button:hover,
 #close-qr:hover {
   background: #0056b3;
 }
-
 .qr-form button:active,
 #close-qr:active {
   transform: scale(0.97);
 }
-
 #close-qr {
   background: #1e2b3c;
 }
-
 #close-qr:hover {
   background: #111b28;
 }
-
 .qr-result {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
 }
-
 .qr-result h3 {
   font-size: 1rem;
   font-weight: 600;
 }
-
 .close-btn {
   position: absolute;
   top: 10px;
@@ -291,26 +236,21 @@ a {
   cursor: pointer;
   color: #334155;
 }
-
 .close-btn:hover {
   background: rgba(0, 0, 0, 0.06);
 }
-
-/* Timer / stopwatch panel */
 #main-time-container {
   width: min(92vw, 460px);
   padding: 16px;
   background: rgba(30, 43, 60, 0.92);
   color: #fff;
 }
-
 #main-time-container .nav {
   position: relative;
   width: 100%;
   height: 52px;
   margin-bottom: 12px;
 }
-
 #main-time-container .container {
   position: absolute;
   inset: 0;
@@ -321,7 +261,6 @@ a {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.1);
 }
-
 #main-time-container .btn {
   flex: 1;
   padding: 8px 12px;
@@ -329,35 +268,27 @@ a {
   border-radius: 8px;
   transition: background 0.15s ease;
 }
-
 #main-time-container .btn a {
   color: #fff;
   text-decoration: none;
   display: block;
 }
-
 #main-time-container .btn:hover {
   background: rgba(255, 255, 255, 0.15);
 }
-
 #main-time-container .time-container {
   padding: 8px 0;
 }
-
 .page {
   display: none;
 }
-
 .page:target {
   display: block;
 }
-
 #Stopwatch,
 #timer {
   text-align: center;
 }
-
-/* Timer card */
 .timer-container {
   padding: 24px;
   border-radius: 12px;
@@ -365,7 +296,6 @@ a {
   color: #333;
   text-align: center;
 }
-
 .time-display {
   font-size: 48px;
   font-weight: 700;
@@ -373,14 +303,12 @@ a {
   color: #333;
   font-variant-numeric: tabular-nums;
 }
-
 .controls {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
 }
-
 .controls button {
   padding: 10px 18px;
   border: none;
@@ -389,15 +317,12 @@ a {
   cursor: pointer;
   transition: background 0.2s;
 }
-
 .start-btn { background: #28a745; color: #fff; }
 .start-btn:hover { background: #218838; }
 .pause-btn { background: #ffc107; color: #333; }
 .pause-btn:hover { background: #e0a800; }
 .reset-btn { background: #dc3545; color: #fff; }
 .reset-btn:hover { background: #c82333; }
-
-/* Countdown card (stopwatch section) */
 .countdown-card {
   display: flex;
   flex-direction: column;
@@ -409,7 +334,6 @@ a {
   color: #1e293b;
   width: 100%;
 }
-
 .countdown-display-box {
   width: 100%;
   padding: 16px 0;
@@ -418,7 +342,6 @@ a {
   border: 1px solid #e2e8f0;
   border-radius: 16px;
 }
-
 .countdown-display {
   font-size: clamp(3rem, 10vw, 4.5rem);
   font-weight: 800;
@@ -426,7 +349,6 @@ a {
   font-variant-numeric: tabular-nums;
   color: #1e293b;
 }
-
 .countdown-status {
   margin-top: 8px;
   font-size: 0.75rem;
@@ -436,14 +358,12 @@ a {
   color: #94a3b8;
   min-height: 1em;
 }
-
 .preset-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
   width: 100%;
 }
-
 .preset-btn {
   padding: 8px 10px;
   font-size: 0.8rem;
@@ -455,18 +375,15 @@ a {
   cursor: pointer;
   transition: background 0.2s ease;
 }
-
 .preset-btn:hover {
   background: #f8fafc;
 }
-
 .countdown-actions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   width: 100%;
 }
-
 .action-btn {
   padding: 12px 14px;
   border: none;
@@ -477,7 +394,6 @@ a {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   transition: transform 0.1s ease, background 0.2s ease;
 }
-
 .action-btn:active { transform: scale(0.97); }
 .action-start { background: #059669; }
 .action-start:hover { background: #047857; }
@@ -485,7 +401,6 @@ a {
 .action-pause:hover { background: #d97706; }
 .action-reset { background: #e11d48; }
 .action-reset:hover { background: #be123c; }
-
 .notification {
   width: 100%;
   padding: 12px;
@@ -497,12 +412,7 @@ a {
   font-weight: 500;
   text-align: center;
 }
-
 .notification.hidden { display: none; }
-
-/* ==========================================================================
-   7. Bookmarks grid (rightside)
-   ========================================================================== */
 #rightside {
   display: flex;
   flex-wrap: wrap;
@@ -519,13 +429,11 @@ a {
   box-shadow: var(--glass-shadow);
   overflow: auto;
 }
-
 .app-item {
     display: inline-flex;
     position: relative;
     margin: 2.5px;
 }
-
 .icon-glass-box {
     position: relative;
     display: flex;
@@ -541,13 +449,11 @@ a {
     transition: all 0.25s ease;
     overflow: visible;
 }
-
 .icon-glass-box:hover {
     transform: translateY(-4px) scale(1.03);
     background: rgba(255,255,255,0.12);
     border-color: rgba(255,255,255,0.25);
 }
-
 .logo-link {
     display: flex;
     align-items: center;
@@ -555,21 +461,17 @@ a {
     width: 100%;
     height: 100%;
 }
-
 .logo-box {
     width: 34px;
     height: 34px;
     object-fit: contain;
 }
-
-/* Position delete button in the top-right corner */
 .delete-form {
     position: absolute;
     top: -6px;
     right: -6px;
     z-index: 10;
 }
-
 .deleteButton {
     background: #f69546;
     border: none;
@@ -582,20 +484,15 @@ a {
     cursor: pointer;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
-
-
 .bin {
     width: 12px;
     height: 12px;
 }
-
-
 .add-item-btn {
   border: 1px solid rgba(255, 255, 255, 0.15);
   cursor: pointer;
   color: #fff;
 }
-
 .deleteButton {
   position: absolute;
   top: -6px;
@@ -616,38 +513,28 @@ a {
   transition: opacity 0.2s ease, transform 0.2s ease;
   z-index: 10;
 }
-
 .icon-glass-box:hover .deleteButton,
 .icon-glass-box:focus-within .deleteButton {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
-
 .deleteButton:active { transform: scale(0.92); }
-
 .deleteButton svg {
   width: 14px;
   height: 14px;
 }
-
 .deleteButton .bin path {
   fill: #fff;
 }
-
 .delete-link {
   position: absolute;
   inset: 0;
 }
-
-/* ==========================================================================
-   8. Modals (bookmarks, notes, add item)
-   ========================================================================== */
 .modal-container,
 .modal-container--notes,
 .modal-additem-container {
   position: fixed;
-  
   inset: 0;
   display: flex;
   align-items: center;
@@ -660,14 +547,12 @@ a {
   transition: opacity 0.4s ease;
   z-index: 900;
 }
-
 .modal-container.show,
 .modal-container--notes.show,
 .modal-additem-container.show {
   opacity: 1;
   pointer-events: auto;
 }
-
 .modal,
 .modal-notes {
   width: min(92vw, 540px);
@@ -682,13 +567,11 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
 }
-
 .modal-header {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-
 .modal-close-btn {
   flex-shrink: 0;
   width: 36px;
@@ -702,13 +585,10 @@ a {
   cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease;
 }
-
 .modal-close-btn:hover {
   color: #0f172a;
   background: rgba(0, 0, 0, 0.05);
 }
-
-/* Search inputs */
 .mdc-search-group,
 .notes-search-group {
   position: relative;
@@ -717,7 +597,6 @@ a {
   flex: 1;
   min-width: 0;
 }
-
 .mdc-search-input,
 .notes-search-input {
   width: 100%;
@@ -731,14 +610,12 @@ a {
   font-size: 0.95rem;
   transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
-
 .mdc-search-input:focus,
 .notes-search-input:focus {
   border-color: #7cb9e8;
   background-color: #fff;
   box-shadow: 0 0 0 4px rgba(85, 155, 212, 0.12);
 }
-
 .mdc-search-icon,
 .notes-search-icon {
   position: absolute;
@@ -749,7 +626,6 @@ a {
   pointer-events: none;
   z-index: 2;
 }
-
 #new-notes-btn {
   display: inline-flex;
   align-items: center;
@@ -767,18 +643,14 @@ a {
   box-shadow: 0 4px 6px -1px rgba(72, 138, 236, 0.3);
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
-
 #new-notes-btn:hover {
   background: #337eee;
 }
-
 #new-notes-btn svg {
   width: 18px;
   height: 18px;
   stroke: #fff;
 }
-
-/* Bookmark nav bar */
 .mdc-nav-bar {
   position: relative;
   width: 100%;
@@ -787,7 +659,6 @@ a {
   overflow: hidden;
   background: #1e2b3c;
 }
-
 .mdc-nav-container {
   height: 100%;
   display: flex;
@@ -795,7 +666,6 @@ a {
   align-items: center;
   padding: 0 0.5em;
 }
-
 .mdc-nav-btn {
   padding: 0.5em 1em;
   color: #f0f4fa;
@@ -805,13 +675,10 @@ a {
   border-radius: 8px;
   transition: background 0.15s ease, color 0.15s ease;
 }
-
 .mdc-nav-btn:hover {
   background: rgba(255, 255, 255, 0.15);
   color: #fff;
 }
-
-/* Service cards (bookmarks modal) */
 .main-sites-card,
 .main-notes-card,
 .main-sites-note-card {
@@ -819,7 +686,6 @@ a {
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 18px;
 }
-
 .mdc-service-card,
 .notes-service-card {
   display: flex;
@@ -833,13 +699,11 @@ a {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   min-width: 0;
 }
-`0
 .mdc-service-card:hover,
 .notes-service-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
-
 .mdc-card-icon {
   flex: none;
   width: 40px;
@@ -847,7 +711,6 @@ a {
   border-radius: 12px;
   background: linear-gradient(135deg, #f58529, #dd2a7b 50%, #8134af);
 }
-
 .notes-card-icon {
   flex: none;
   width: 40px;
@@ -860,13 +723,11 @@ a {
   font-weight: 600;
   font-size: 0.85rem;
 }
-
 .mdc-card-content,
 .notes-card-content {
   flex: 1;
   min-width: 0;
 }
-
 .mdc-card-top,
 .notes-card-top {
   display: flex;
@@ -875,7 +736,6 @@ a {
   gap: 8px;
   min-height: 30px;
 }
-
 .mdc-card-title,
 .notes-card-title {
   margin: 0;
@@ -886,7 +746,6 @@ a {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .mdc-card-url,
 .notes-card-url,
 .notes-card-preview {
@@ -900,20 +759,14 @@ a {
   white-space: nowrap;
   transition: color 0.2s ease;
 }
-
 .mdc-card-url:hover {
   color: #1e2b3c;
 }
-
 .notes-card-preview {
   white-space: normal;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
-
-/* this note_card is inspired form this - https://georgefrancis.dev/ */
-
 .note_card {
   --border-radius: 0.75rem;
   --primary-color: #7257fa;
@@ -924,38 +777,25 @@ a {
   cursor: pointer;
   border-radius: var(--border-radius);
   background: #f1f1f3;
-  /* box-shadow: 0px 8px 16px 0px rgb(0 0 0 / 3%); */
   position: relative;
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
-   /* display: flex;
-  align-items: flex-start; */
-  /* gap: 14px; */
-  /* padding: 16px; */
   background: #fff;
 }
-
 .note_card > * + * {
   margin-top: 1.1em;
 }
-
 .note_card .note_card__content {
   color: var(--secondary-color);
-  /* font-size: 0.86rem; */
   height: 50px;
-  
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
 .note_card .note_card__title {
-  /* padding: 0; */
   font-size: 1rem;
   font-weight: bold;
 }
-
 .note-card-icon {
-  
   place-items: center;
   border-radius: 12px;
   padding: 5px;
@@ -965,12 +805,10 @@ a {
   font-weight: 600;
   font-size: 0.97rem;
 }
-
 .note_card .note_card__date {
   color: #6e6b80;
   font-size: 0.8rem;
 }
-
 .note_card .note_card__arrow {
   position: absolute;
   background:#111;;
@@ -984,20 +822,12 @@ a {
   justify-content: center;
   align-items: center;
 }
-
 .note_card svg {
   transition: 0.2s;
 }
-
-/* hover */
-
 .note_card:hover .note_card__arrow {
   background:  var(--primary-color);
 }
-
-
-
-
 .mdc-card-delete-btn,
 .notes-card-edit-btn {
   flex: none;
@@ -1012,36 +842,29 @@ a {
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
 }
-
 .mdc-card-delete-btn svg,
 .notes-card-edit-btn svg {
   width: 16px;
   height: 16px;
 }
-
 .mdc-card-delete-btn:hover,
 .notes-card-edit-btn:hover {
   background: #fdecec;
   color: #e5484d;
 }
-
 .notes-card-edit-btn:hover {
   background: rgba(215, 125, 73, 0.15);
   color: rgb(215, 126, 73);
 }
-
 .mdc-card-delete-btn:active,
 .notes-card-edit-btn:active {
   transform: scale(0.92);
 }
-
-/* Dropdown submenu */
 .mdc-card-menu {
   position: relative;
   display: inline-block;
   margin-top: 12px;
 }
-
 .mdc-card-menu-trigger {
   display: inline-flex;
   align-items: center;
@@ -1055,7 +878,6 @@ a {
   cursor: pointer;
   transition: background 0.2s ease;
 }
-
 .mdc-card-menu-trigger svg {
   width: 10px;
   height: 10px;
@@ -1066,7 +888,6 @@ a {
   stroke-linejoin: round;
   transition: transform 0.25s ease;
 }
-
 .mdc-card-submenu {
   position: absolute;
   top: calc(100% + 8px);
@@ -1083,19 +904,16 @@ a {
   transform: translateY(-6px);
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
 }
-
 .mdc-card-menu:hover .mdc-card-submenu,
 .mdc-card-menu:focus-within .mdc-card-submenu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
-
 .mdc-card-menu:hover .mdc-card-menu-trigger svg,
 .mdc-card-menu:focus-within .mdc-card-menu-trigger svg {
   transform: rotate(180deg);
 }
-
 .mdc-card-submenu a {
   display: block;
   padding: 9px 12px;
@@ -1105,16 +923,11 @@ a {
   border-radius: 8px;
   transition: background 0.15s ease;
 }
-
 .mdc-card-submenu a:hover,
 .mdc-card-submenu a:focus-visible {
   background: #f1f3f7;
   outline: none;
 }
-
-/* ==========================================================================
-   9. Notes editor
-   ========================================================================== */
 .notes-editor-container {
   position: fixed;
   inset: 50% auto auto 50%;
@@ -1134,18 +947,15 @@ a {
   transition: opacity 0.3s ease;
   z-index: 1000;
 }
-
 .notes-editor-container.show {
   opacity: 1;
   pointer-events: auto;
 }
-
 .note-form {
   display: flex;
   flex-direction: column;
   flex: 1;
 }
-
 .note-title-input {
   width: 100%;
   border: none;
@@ -1157,12 +967,10 @@ a {
   background: transparent;
   color: #0f172a;
 }
-
 .note-title-input::placeholder,
 .note-content-input::placeholder {
   color: #94a3b8;
 }
-
 .note-content-input {
   width: 100%;
   min-height: 320px;
@@ -1176,7 +984,6 @@ a {
   padding: 10px 0;
   font-family: inherit;
 }
-
 .del-new-note-btns {
   display: flex;
   justify-content: flex-end;
@@ -1185,7 +992,6 @@ a {
   padding-top: 15px;
   border-top: 1px solid #e2e8f0;
 }
-
 #save-notes-btn,
 .ui-note-delete-btn {
   height: 44px;
@@ -1199,29 +1005,21 @@ a {
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
-
 #save-notes-btn {
   background: #2563eb;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
 }
-
 #save-notes-btn:hover {
   background: #1d4ed8;
   transform: translateY(-2px);
 }
-
 .ui-note-delete-btn {
   background: #ef4444;
 }
-
 .ui-note-delete-btn:hover {
   background: #dc2626;
   transform: translateY(-2px);
 }
-
-/* ==========================================================================
-   10. Add item modal
-   ========================================================================== */
 .modal-additem {
   display: flex;
   flex-direction: column;
@@ -1233,7 +1031,6 @@ a {
   background: rgba(255, 255, 255, 0.95);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
-
 .bookmar-input {
   width: 100%;
   height: 44px;
@@ -1245,11 +1042,9 @@ a {
   outline: none;
   box-shadow: 0 10px 20px -18px rgba(0, 0, 0, 0.3);
 }
-
 .bookmar-input:focus {
   box-shadow: 0 0 0 2px #5b5fc7;
 }
-
 #Additem-id-btn {
   height: 44px;
   padding: 0 20px;
@@ -1262,19 +1057,13 @@ a {
   align-self: flex-end;
   transition: background 0.3s ease, transform 0.2s ease;
 }
-
 #Additem-id-btn:hover {
   background: #6fc5ff;
   transform: scale(1.03);
 }
-
 #Additem-id-btn:active {
   transform: scale(0.98);
 }
-
-/* ==========================================================================
-   11. Quote and search bar
-   ========================================================================== */
 #quotes-collection {
   width: min(90%, 900px);
   margin: 0 auto;
@@ -1286,9 +1075,6 @@ a {
   border-radius: 6px;
   overflow: hidden;
 }
-
-
-/* Form acts as the unified input container */
 .formsearch {
     display: flex;
     align-items: center;
@@ -1298,53 +1084,41 @@ a {
     padding: 0 6px 0 14px;
     background-color: #ffffff;
     border: 1px solid #d1d5db;
-    border-radius: 9999px; /* Pill shape */
+    border-radius: 9999px; 
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     margin-left:25%;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
-
-/* Highlight the whole bar when either the input or dropdown is focused */
 .formsearch:focus-within {
     border-color: #3b82f6;
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
-
 .search-icon {
     color: #6b7280;
     flex-shrink: 0;
     margin-right: 10px;
 }
-
-/* Seamless text input */
 .browser_search {
     flex: 1;
-    min-width: 0; /* Prevents flex overflow on small screens */
+    min-width: 0; 
     height: 100%;
     border: none;
     outline: none;
     background: transparent;
     font-size: 15px;
-    
     color: #111827;
 }
-
-/* Subtle vertical separator */
 .divider {
     width: 1px;
     height: 22px;
     background-color: #e5e7eb;
     margin: 0 8px;
 }
-
-/* Dropdown wrapper with custom chevron arrow */
 .select-box {
     position: relative;
     display: flex;
     align-items: center;
-    
 }
-
 .select-box .search-engine {
     appearance: none;
     -webkit-appearance: none;
@@ -1358,12 +1132,9 @@ a {
     cursor: pointer;
     border-radius: 6px;
 }
-
 .select-box select:hover {
     background-color: #f3f4f6;
 }
-
-/* Custom CSS down-arrow */
 .select-box::after {
     content: "";
     position: absolute;
@@ -1373,8 +1144,122 @@ a {
     border-left: 4px solid transparent;
     border-right: 4px solid transparent;
     border-top: 5px solid #6b7280;
-    pointer-events: none; /* Lets clicks pass straight through to the <select> */
+    pointer-events: none; 
 }
 .browser-options{
   border-radius:12px;
 }
+
+        #url-modal-container {
+gap: 16px;
+    position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 420px);
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 999;
+        }
+          #url-modal-container.show {
+              opacity: 1;
+  pointer-events: auto;
+          }
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+        .urlinput,
+        .url_text_copy {
+            flex: 1; 
+            min-width: 0; 
+            height: 44px;
+            padding: 0 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .urlinput {
+            background-color: #ffffff;
+        }
+        .urlinput:focus {
+            border-color: #1e90ff;
+            box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.15);
+        }
+        .url_text_copy {
+            background-color: #f8fafc;
+            color: #475569;
+            cursor: default;
+        }
+        .url-enter-btn {
+            height: 44px;
+            padding: 0 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            background: dodgerblue;
+            color: white;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .url-enter-btn:hover {
+            background: rgb(10, 133, 255);
+        }
+        .url-enter-btn:active {
+            transform: translateY(1px);
+        }
+        .url_copy_Btn {
+            width: 90px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .url_copy_text {
+            width: 65%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: white;
+            background-color: #1e90ff;
+            transition: background-color 0.2s;
+        }
+        .svgIcon {
+            width: 35%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background-color: #0e78e2;
+            transition: background-color 0.2s;
+        }
+        .url_copy_Btn:hover .url_copy_text {
+            background-color: #0c81f5;
+        }
+        .url_copy_Btn:hover .svgIcon {
+            background-color: #0a82f9;
+        }
+        .url_copy_Btn:active {
+            transform: translateY(1px);
+        }

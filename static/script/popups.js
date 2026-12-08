@@ -41,7 +41,13 @@ const modalConfigs = [
             openId: "notes-card-edit-btn",
         closeId: "close-note-back-btn",
         modalId: "notes-editor-container"
+    },
+    {
+        openId:"open-modal-url-btn",
+        closeId:"close-url",
+        modalId:"url-modal-container"
     }
+
 ];
 
 // 2. Initialize and attach event listeners to each modal
