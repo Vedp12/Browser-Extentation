@@ -13,6 +13,8 @@ from templates.models import db, URLmodal, NOTEmodal
 from datetime import datetime
 import random
 from pathlib import Path
+import markdown
+import bleach
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
@@ -28,6 +30,88 @@ with app.app_context():
 @app.route("/debug/routes")
 def debug_routes():
     return "<br>".join(str(rule) for rule in app.url_map.iter_rules())
+
+
+# !MD Note --------------------------------------------
+import markdown
+import bleach
+
+
+ALLOWED_TAGS = {
+    # Basic formatting
+    "p", "br", "hr",
+    "strong", "b", "em", "i", "del",
+
+    # Headings
+    "h1", "h2", "h3", "h4", "h5", "h6",
+
+    # Lists
+    "ul", "ol", "li",
+
+    # Links
+    "a",
+
+    # Code blocks
+    "pre", "code",
+
+    # Blockquotes
+    "blockquote",
+
+    # Tables
+    "table", "thead", "tbody", "tr", "th", "td",
+
+    # Task lists
+    "input", "label", "span",
+}
+
+
+ALLOWED_ATTRIBUTES = {
+    "a": ["href", "title"],
+    "code": ["class"],
+    "pre": ["class"],
+    "ol": ["start"],
+    "li": ["class"],
+    "ul": ["class"],
+    "input": ["type", "checked", "disabled"],
+    "label": ["class"],
+    "span": ["class"],
+    "th": ["align"],
+    "td": ["align"],
+}
+
+def render_markdown(content):
+    if not content:
+        return ""
+
+    raw_html = markdown.markdown(
+        content,
+        extensions=[
+            "extra",
+            "sane_lists",
+            "fenced_code",
+            "tables",
+            "pymdownx.tasklist",
+        ],
+    )
+
+    clean_html = bleach.clean(
+        raw_html,
+        tags=ALLOWED_TAGS,
+        attributes=ALLOWED_ATTRIBUTES,
+        protocols={"http", "https", "mailto"},
+        strip=True,
+    )
+
+    print("\n========== MARKDOWN DEBUG ==========")
+    print("ORIGINAL CONTENT:\n", content)
+    print("GENERATED HTML:\n", raw_html)
+    print("SANITIZED HTML:\n", clean_html)
+    print("====================================\n")
+
+    return clean_html
+
+
+# !--------------------------------------------
 
 
 def normalize_url(raw):
@@ -83,27 +167,11 @@ def get_wallpaper_files():
     ]
 
 
-
 @app.route("/", methods=["GET", "POST"])
 def index():
     qr_code_url = None
     if request.method == "GET":
         form_type = request.form.get("form_type")
-
-            # * Browser search result ----------------------------------------------------------------------- -->
-        # if form_type == "browser_search_result":
-        #     # browser_search = request.form.get("browser_search")
-        #     provider = request.form.get("provider")
-        #     raw_search = request.form.get("browser_search").replace(' ','+')
-        #     if provider == "Google":
-        #         url = f"https://www.google.com/search?q={raw_search}"
-        #         return redirect(url)
-        #     elif provider == "DuckDuckGo":
-        #         url = f"https://duckduckgo.com/?q={raw_search}"
-        #         return redirect(url)
-        #     elif provider == "Perplexity":
-        #         url = f"https://www.perplexity.ai?q={raw_search}"
-        #         return redirect(url)
 
     elif request.method == "POST":
         form_type = request.form.get("form_type")
@@ -139,22 +207,27 @@ def index():
         # * Notes ----------------------------------------------------------------------- -->
 
         elif form_type == "take_notes":
-            DateTime = datetime.now()
-            title = request.form.get("note_title", "").strip()
-            content = request.form.get("note_content", "").strip()
-            if title and content:
-                db.session.add(
-                    NOTEmodal(
-                        note_title=title, note_content=content, created_at=DateTime
+
+                title = request.form.get("title", "").strip()
+                content = request.form.get("content", "").strip()
+
+                if title and content:
+                    note = NOTEmodal(
+                        title=title,
+                        content=content,
                     )
-                )
-                db.session.commit()
-            return redirect(url_for("index"))
-# ----------------------------------------------------------------------- -->
+
+                    db.session.add(note)
+                    db.session.commit()
+
+                    return redirect(url_for("index"))
+
+                
+        # ----------------------------------------------------------------------- -->
         elif form_type == "browser_search_result":
             # browser_search = request.form.get("browser_search")
             provider = request.form.get("provider")
-            raw_search = request.form.get("browser_search").replace(' ','+')
+            raw_search = request.form.get("browser_search").replace(" ", "+")
             if provider == "Google":
                 url = f"https://www.google.com/search?q={raw_search}"
                 return redirect(url)
@@ -165,15 +238,22 @@ def index():
                 url = f"https://www.perplexity.ai?q={raw_search}"
                 return redirect(url)
 
-
+    notes = NOTEmodal.query.order_by(
+        NOTEmodal.updated_at.desc()
+    ).all()
+    
+    for note in notes:
+        note.rendered_content = render_markdown(note.content)
+    
     return render_template(
         "index.html",
         url_reads=URLmodal.query.all(),
-        notes_modals=NOTEmodal.query.all(),
+        notes_modals=notes,
         qr_code=qr_code_url,
         edit_note=None,
         edit_site=None,
     )
+
 
 
 @app.route("/api/wallpaper")
@@ -193,11 +273,20 @@ def random_wallpaper():
 @app.route("/notes/<int:id>/edit", methods=["GET"])
 def edit_notes(id):
     note = db.get_or_404(NOTEmodal, id)
+
+    notes = NOTEmodal.query.order_by(
+        NOTEmodal.updated_at.desc()
+    ).all()
+
+    for item in notes:
+        item.rendered_content = render_markdown(item.content)
+
     return render_template(
         "index.html",
-        # url_reads=URLmodal.query.all(),
-        notes_modals=NOTEmodal.query.all(),
+        url_reads=URLmodal.query.all(),
+        notes_modals=notes,
         edit_note=note,
+        edit_site=None,
         qr_code=None,
     )
 
@@ -205,12 +294,12 @@ def edit_notes(id):
 @app.route("/notes/<int:id>/update", methods=["POST"])
 def update_notes(id):
     note = db.get_or_404(NOTEmodal, id)
-    title = request.form.get("note_title", "").strip()
-    content = request.form.get("note_content", "").strip()
+    title = request.form.get("title", "").strip()
+    content = request.form.get("content", "").strip()
 
     if title and content:
-        note.note_title = title
-        note.note_content = content
+        note.title = title
+        note.content = content
         db.session.commit()
     return redirect(url_for("index"))
 
